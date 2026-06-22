@@ -6,35 +6,35 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Buddy AI Assistant</title>
+<title>Buddy AI - Personal Assistant</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 
 <style>
 
 *{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Poppins,sans-serif;
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins",sans-serif;
 }
 
 
 body{
 
-height:100vh;
+    height:100vh;
 
-display:flex;
+    display:flex;
+    justify-content:center;
+    align-items:center;
 
-justify-content:center;
+    background:
+    radial-gradient(circle at top left,#2563eb,transparent 35%),
+    radial-gradient(circle at bottom right,#9333ea,transparent 35%),
+    #020617;
 
-align-items:center;
-
-background:
-linear-gradient(135deg,#020617,#2563eb);
-
-transition:.4s;
+    transition:.5s;
 
 }
 
@@ -42,52 +42,52 @@ transition:.4s;
 
 body.light{
 
-background:
-linear-gradient(135deg,#dbeafe,#ffffff);
+    background:
+    linear-gradient(135deg,#dbeafe,#ffffff);
 
 }
 
 
 
-.container{
+.app{
 
-width:430px;
+    width:430px;
+    height:750px;
 
-height:720px;
+    border-radius:30px;
 
-border-radius:30px;
+    overflow:hidden;
 
-overflow:hidden;
+    background:rgba(255,255,255,.12);
 
-background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(20px);
 
-backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,.25);
 
-border:1px solid rgba(255,255,255,.25);
-
-box-shadow:
-0 30px 80px rgba(0,0,0,.5);
+    box-shadow:
+    0 30px 80px rgba(0,0,0,.6);
 
 }
+
 
 
 
 .header{
 
-height:95px;
+    height:110px;
 
-display:flex;
+    padding:20px;
 
-align-items:center;
+    display:flex;
 
-justify-content:space-between;
+    align-items:center;
 
-padding:20px;
+    justify-content:space-between;
 
-background:
-linear-gradient(135deg,#2563eb,#9333ea);
+    color:white;
 
-color:white;
+    background:
+    linear-gradient(135deg,#2563eb,#9333ea);
 
 }
 
@@ -95,57 +95,60 @@ color:white;
 
 .profile{
 
-display:flex;
+    display:flex;
 
-align-items:center;
+    align-items:center;
 
-gap:12px;
-
-}
-
-
-
-.robot{
-
-height:55px;
-
-width:55px;
-
-border-radius:50%;
-
-background:white;
-
-display:flex;
-
-justify-content:center;
-
-align-items:center;
-
-font-size:30px;
-
-animation:float 3s infinite;
+    gap:15px;
 
 }
 
 
 
-@keyframes float{
+.ai-orb{
 
-50%{
+    width:65px;
+    height:65px;
 
-transform:translateY(-8px);
+    border-radius:50%;
+
+    background:
+    radial-gradient(circle,#ffffff,#60a5fa,#2563eb);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:35px;
+
+    animation:pulse 2s infinite;
 
 }
 
+
+
+@keyframes pulse{
+
+    50%{
+
+        transform:scale(1.12);
+
+        box-shadow:
+        0 0 50px #60a5fa;
+
+    }
+
 }
 
 
 
-.name{
+.title{
 
-font-size:22px;
+    font-size:25px;
 
-font-weight:700;
+    font-weight:700;
 
 }
 
@@ -153,7 +156,7 @@ font-weight:700;
 
 .status{
 
-font-size:12px;
+    font-size:12px;
 
 }
 
@@ -161,13 +164,13 @@ font-size:12px;
 
 .theme{
 
-border:none;
+    border:none;
 
-background:none;
+    background:none;
 
-font-size:25px;
+    font-size:25px;
 
-cursor:pointer;
+    cursor:pointer;
 
 }
 
@@ -175,13 +178,13 @@ cursor:pointer;
 
 .chat{
 
-height:520px;
+    height:500px;
 
-padding:20px;
+    padding:20px;
 
-overflow-y:auto;
+    overflow-y:auto;
 
-background:#f8fafc;
+    background:#f8fafc;
 
 }
 
@@ -189,31 +192,31 @@ background:#f8fafc;
 
 .message{
 
-max-width:80%;
+    max-width:80%;
 
-padding:15px;
+    padding:15px;
 
-margin-bottom:15px;
+    margin-bottom:15px;
 
-border-radius:20px;
+    border-radius:20px;
 
-animation:show .3s;
+    animation:slide .3s;
 
-line-height:1.5;
-
-}
-
-
-
-@keyframes show{
-
-from{
-
-opacity:0;
-
-transform:translateY(20px);
+    line-height:1.5;
 
 }
+
+
+
+@keyframes slide{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
 
 }
 
@@ -221,11 +224,11 @@ transform:translateY(20px);
 
 .bot{
 
-background:white;
+    background:white;
 
-color:#111827;
+    color:#111827;
 
-border-bottom-left-radius:5px;
+    border-bottom-left-radius:5px;
 
 }
 
@@ -233,13 +236,13 @@ border-bottom-left-radius:5px;
 
 .user{
 
-background:#2563eb;
+    background:#2563eb;
 
-color:white;
+    color:white;
 
-margin-left:auto;
+    margin-left:auto;
 
-border-bottom-right-radius:5px;
+    border-bottom-right-radius:5px;
 
 }
 
@@ -247,23 +250,59 @@ border-bottom-right-radius:5px;
 
 .typing{
 
-font-style:italic;
+    font-style:italic;
 
 }
 
 
 
-.bottom{
+.quick{
 
-height:100px;
+    padding:10px;
 
-display:flex;
+    background:white;
 
-padding:15px;
+    display:flex;
 
-gap:10px;
+    gap:8px;
 
-background:white;
+    overflow-x:auto;
+
+}
+
+
+
+.quick button{
+
+    border:none;
+
+    background:#e0e7ff;
+
+    padding:8px 12px;
+
+    border-radius:20px;
+
+    cursor:pointer;
+
+    white-space:nowrap;
+
+}
+
+
+
+.input-area{
+
+    height:110px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:20px;
+
+    background:white;
 
 }
 
@@ -271,37 +310,43 @@ background:white;
 
 input{
 
-flex:1;
+    flex:1;
 
-border-radius:30px;
+    padding:15px;
 
-border:1px solid #ccc;
+    border-radius:30px;
 
-padding:15px;
+    border:1px solid #ccc;
 
-outline:none;
+    outline:none;
 
 }
 
 
 
-button{
+.send,.voice{
 
-height:50px;
+    width:50px;
 
-width:50px;
+    height:50px;
 
-border:none;
+    border-radius:50%;
 
-border-radius:50%;
+    border:none;
 
-cursor:pointer;
+    cursor:pointer;
 
-font-size:20px;
+    color:white;
 
-background:#2563eb;
+    font-size:20px;
 
-color:white;
+}
+
+
+
+.send{
+
+    background:#2563eb;
 
 }
 
@@ -309,7 +354,15 @@ color:white;
 
 .voice{
 
-background:#9333ea;
+    background:#9333ea;
+
+}
+
+
+
+.clear{
+
+    background:#ef4444;
 
 }
 
@@ -320,11 +373,12 @@ background:#9333ea;
 </head>
 
 
-
 <body>
 
 
-<div class="container">
+
+<div class="app">
+
 
 
 <div class="header">
@@ -333,35 +387,47 @@ background:#9333ea;
 <div class="profile">
 
 
-<div class="robot">
+<div class="ai-orb">
+
 🤖
+
 </div>
 
 
 <div>
 
-<div class="name">
+
+<div class="title">
+
 Buddy AI
+
 </div>
 
 
 <div class="status">
-Online • Ready to help
+
+Offline Smart Assistant
+
+</div>
+
+
 </div>
 
 
 </div>
 
 
-</div>
 
+<button class="theme" onclick="theme()">
 
-<button class="theme" onclick="changeTheme()">
 🌙
+
 </button>
 
 
 </div>
+
+
 
 
 
@@ -370,13 +436,19 @@ Online • Ready to help
 
 <div class="message bot">
 
-Hello 👋<br><br>
+Hello 👋
 
-I am Buddy AI 🤖<br>
+<br><br>
 
-Your personal assistant.<br><br>
+I am Buddy AI 🤖
 
-Ask me anything!
+<br>
+
+Your personal smart assistant.
+
+<br><br>
+
+How can I help you today?
 
 </div>
 
@@ -386,30 +458,75 @@ Ask me anything!
 
 
 
-<div class="bottom">
+<div class="quick">
 
 
-<input 
-id="input"
-placeholder="Talk with Buddy..."
+<button onclick="quick('Help me with coding')">
+
+💻 Coding
+
+</button>
+
+
+<button onclick="quick('Give me study tips')">
+
+📚 Study
+
+</button>
+
+
+<button onclick="quick('Give me website ideas')">
+
+💡 Ideas
+
+</button>
+
+
+<button onclick="quick('Tell me a joke')">
+
+😂 Joke
+
+</button>
+
+
+</div>
+
+
+
+
+
+<div class="input-area">
+
+
+<input id="input"
+placeholder="Ask Buddy..."
 onkeypress="enter(event)"
 >
 
 
 <button class="voice" onclick="voiceInput()">
+
 🎤
+
 </button>
 
 
-<button onclick="send()">
+
+<button class="send" onclick="send()">
+
 ➤
+
 </button>
 
 
+
 </div>
 
 
+
 </div>
+
+
 
 
 
@@ -425,14 +542,38 @@ const input=document.getElementById("input");
 
 
 
+
+function addMessage(text,type){
+
+
+chat.innerHTML += `
+
+<div class="message ${type}">
+
+${text}
+
+</div>
+
+`;
+
+
+chat.scrollTop=chat.scrollHeight;
+
+
+}
+
+
+
+
+
+
 function send(){
 
 
 let text=input.value.trim();
 
 
-if(!text)
-return;
+if(text==="") return;
 
 
 
@@ -443,33 +584,31 @@ input.value="";
 
 
 
-let typing=document.createElement("div");
-
-typing.className="message bot typing";
-
-typing.innerHTML="Buddy is thinking...";
-
-chat.appendChild(typing);
+let loading=document.createElement("div");
 
 
+loading.className="message bot typing";
 
-chat.scrollTop=chat.scrollHeight;
+loading.innerHTML="Buddy is thinking... ● ● ●";
+
+
+chat.appendChild(loading);
 
 
 
 setTimeout(()=>{
 
 
-typing.remove();
+loading.remove();
 
 
-let reply=getBuddy(text.toLowerCase());
+let reply=getAnswer(text.toLowerCase());
 
 
 addMessage(reply,"bot");
 
 
-voice(reply);
+speak(reply);
 
 
 
@@ -483,46 +622,69 @@ voice(reply);
 
 
 
-function addMessage(text,type){
 
 
-chat.innerHTML+=`
-
-<div class="message ${type}">
-${text}
-</div>
-
-`;
-
-chat.scrollTop=chat.scrollHeight;
-
-
-}
+function getAnswer(q){
 
 
 
+if(q.includes("hello") || q.includes("hi"))
+
+return "Hello 😊 I am Buddy. Nice to meet you!";
 
 
 
-function getBuddy(q){
+if(q.includes("name") || q.includes("who are you"))
+
+return "I am Buddy AI 🤖, your personal assistant created with HTML, CSS and JavaScript.";
 
 
 
-if(q.includes("hello")||q.includes("hi"))
+if(q.includes("coding") || q.includes("programming"))
 
-return "Hello 😊 Nice to meet you. I am Buddy.";
+return "I can help with HTML, CSS, JavaScript, Python and website ideas 💻";
 
 
 
-if(q.includes("your name")||q.includes("who are you"))
+if(q.includes("html"))
 
-return "I am Buddy AI 🤖, your digital assistant created with HTML, CSS and JavaScript.";
+return "HTML creates the structure of websites. CSS makes them beautiful and JavaScript adds interaction.";
+
+
+
+if(q.includes("css"))
+
+return "CSS controls colors, layouts, animations and the overall design of websites.";
+
+
+
+if(q.includes("javascript"))
+
+return "JavaScript makes websites interactive and adds functionality.";
+
+
+
+if(q.includes("study"))
+
+return "Try studying in focused 25-minute sessions, take notes, and revise regularly 📚";
+
+
+
+if(q.includes("idea"))
+
+return "Website ideas: AI assistant, portfolio website, finance tracker, learning platform and productivity apps 💡";
+
+
+
+if(q.includes("joke"))
+
+return "Why did the developer go broke? Because he used all his cache 😂";
 
 
 
 if(q.includes("time"))
 
-return "The current time is "+new Date().toLocaleTimeString();
+return "Current time: "+new Date().toLocaleTimeString();
 
 
 
@@ -537,52 +699,46 @@ if(q.includes("calculate")){
 
 try{
 
-let value=q.replace("calculate","");
+let sum=q.replace("calculate","");
 
-return "The answer is "+eval(value);
+return "Answer: "+eval(sum);
 
 }
 
 catch{
 
-return "I couldn't calculate that.";
+return "I could not calculate that.";
 
 }
 
-
 }
-
-
-
-if(q.includes("joke"))
-
-return "Why do programmers love dark mode? Because light attracts bugs 😂";
-
-
-
-if(q.includes("html"))
-
-return "HTML creates the structure of websites, CSS styles them, and JavaScript makes them interactive.";
-
-
-
-if(q.includes("weather"))
-
-return "I need an online weather API to provide live weather updates.";
 
 
 
 if(q.includes("thank"))
 
-return "You're welcome 😊 Always happy to help.";
+return "You're welcome 😊";
 
 
 
-return "That's interesting! I am still learning 🧠. You can connect me with a real AI API in the future to make me smarter.";
-
+return "That's interesting! I am still learning 🧠. Try asking me about coding, study, ideas, jokes, time or calculations.";
 
 
 }
+
+
+
+
+
+
+function quick(text){
+
+input.value=text;
+
+send();
+
+}
+
 
 
 
@@ -600,11 +756,15 @@ send();
 
 
 
-function changeTheme(){
+
+function theme(){
 
 document.body.classList.toggle("light");
 
 }
+
+
+
 
 
 
@@ -620,7 +780,7 @@ window.webkitSpeechRecognition;
 
 if(!SpeechRecognition){
 
-alert("Voice input is not supported in this browser.");
+alert("Voice input is not supported.");
 
 return;
 
@@ -631,15 +791,15 @@ return;
 let recognition=new SpeechRecognition();
 
 
+
 recognition.start();
 
 
 
-recognition.onresult=function(event){
+recognition.onresult=function(e){
 
 
-input.value=
-event.results[0][0].transcript;
+input.value=e.results[0][0].transcript;
 
 
 send();
@@ -654,11 +814,11 @@ send();
 
 
 
-function voice(text){
+
+function speak(text){
 
 
-let speech=
-new SpeechSynthesisUtterance(text);
+let speech=new SpeechSynthesisUtterance(text);
 
 
 speech.rate=.9;
